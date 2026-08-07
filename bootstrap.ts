@@ -1,8 +1,5 @@
 import { log } from './content/debug'
 
-declare const Components: any
-declare const Services: any
-
 let chromeHandle: any
 let pluginCtx: any
 

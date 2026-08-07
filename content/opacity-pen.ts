@@ -154,9 +154,7 @@ function patchIframeRenderers(reader: any): void {
   const wrappedWindow = iframeWindow.wrappedJSObject
   if (!wrappedWindow) return
 
-  let pollCount = 0
   const apply = () => {
-    pollCount++
     const iframeReader = wrappedWindow._reader as any
     if (!iframeReader) return
     const view = iframeReader._primaryView
