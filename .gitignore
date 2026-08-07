@@ -1,0 +1,8 @@
+node_modules/
+build/
+xpi/
+*.xpi
+gen/
+.DS_Store
+.pi-subagents/
+*.log

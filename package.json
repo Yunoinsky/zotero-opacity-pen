@@ -1,0 +1,38 @@
+{
+  "name": "zotero-opacity-pen",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Semi-transparent brush annotations for Zotero 9",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "lint": "dprint fmt bootstrap.ts content/*.ts && dprint check bootstrap.ts content/*.ts",
+    "prebuild": "npm run lint",
+    "build": "rm -rf build && tsc --noEmit && node esbuild.js",
+    "postbuild": "zp-zipup build zotero-opacity-pen",
+    "release": "zp-release",
+    "start": "npm run build && zotero-start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yunoinsky/zotero-opacity-pen.git"
+  },
+  "author": {
+    "name": "yunoinsky",
+    "email": "yunoinsky@yunoinsky.dev"
+  },
+  "xpi": {
+    "name": "Opacity Pen for Zotero",
+    "updateLink": "https://github.com/yunoinsky/zotero-opacity-pen/releases/download/v{version}/zotero-opacity-pen-{version}.xpi",
+    "releaseURL": "https://github.com/yunoinsky/zotero-opacity-pen/releases/download/release/"
+  },
+  "minVersion": "7.0.0",
+  "maxVersion": "9.*",
+  "devDependencies": {
+    "esbuild": "^0.27.2",
+    "rimraf": "^6.1.2",
+    "typescript": "^5.9.3",
+    "zotero-types": "^4.0.5",
+    "dprint": "^0.51.1",
+    "zotero-plugin": "8.0.8"
+  }
+}
