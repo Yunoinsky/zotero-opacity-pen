@@ -82,4 +82,4 @@ Targets Zotero 9.0+. The `createColorContextMenu` event is Zotero 7+.
 
 ## License
 
-AGPL-3.0-or-later, matching Zotero.
+Mulan Permissive Software License, Version 2 (MulanPSL-2.0). See [LICENSE](./LICENSE).

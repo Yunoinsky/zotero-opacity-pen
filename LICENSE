@@ -1,22 +1,37 @@
-GNU AFFERO GENERAL PUBLIC LICENSE
-Version 3, 19 November 2007
+木兰宽松许可证, 第2版
+2020年1月 http://license.coscl.org.cn/MulanPSL2
 
-Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
-Everyone is permitted to copy and distribute verbatim copies
-of this license document, but changing it is not allowed.
+您对"软件"的复制、使用、修改及分发遵循木兰宽松许可证,第2版("本许可证")的如下条款所约束:
 
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
+0. 定义
+"软件" 是指由"贡献"构成的许可在"本许可证"下的程序和相关文档的集合。
+"贡献" 是指由任一"贡献者"许可在"本许可证"下的受版权法保护的作品。
+"贡献者" 是指将受版权法保护的作品许可在"本许可证"下的自然人或"法人实体"。
+"法人实体" 是指提交贡献的机构及其"关联实体"。
+"关联实体" 是指,对"本许可证"下的行为方而言,控制、受控制或与其共同受控制的机构,此处的"控制"指有受控方或共同受控方至少50%直接或间接的投票权、资金或其他有价证券。
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
+1. 授予版权许可
+每个"贡献者"根据"本许可证"授予您永久性的、全球性的、免费的、非独占的、不可撤销的版权许可,您可以复制、使用、修改、分发其"贡献",不论修改与否。
 
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
+2. 授予专利许可
+每个"贡献者"根据"本许可证"授予您永久性的、全球性的、免费的、非独占的、不可撤销的(根据本条规定撤销除外)专利许可,供您制造、委托制造、使用、许诺销售、销售、进口其"贡献"或以其他方式转让其"贡献",但前提是对该"贡献"已经由专利权利人许可或可以获得专利授权,且该"贡献"只能由您本人对该"贡献"实施该专利,或者是您允许的其他第三方实施该专利。如果您或您的"关联实体"直接或间接地,就"本许可证"下的任何"贡献"发起专利侵权诉讼(包括交叉诉讼或反诉),则该"贡献"的专利许可自该诉讼提起之日起终止。
 
-For the full text of the license, see:
-https://www.gnu.org/licenses/agpl-3.0.txt
+3. 无商标许可
+"本许可证"不提供对"贡献者"的商品名称、商标、服务标志或产品名称的商标许可,除非该使用是为了描述和审查"贡献"或"本许可证"下的权利。
+
+4. 分发限制
+您可以分发"软件"的任何介质,但您应:
+(a) 给所有获得"软件"的接收者提供"本许可证"的副本;
+(b) 在"软件"及其衍生作品的副本中保留版权、商标、专利及免责声明;
+(c) 对您修改的部分添加显著标识,并在"软件"及其衍生作品的副本中保留您对"软件"原始版本修改的说明。
+
+5. 免责声明与责任限制
+"软件"及其中的"贡献"在提供时不带任何明示或默示的担保。在任何情况下,"贡献者"或版权所有人不对任何人因使用"软件"或其中的"贡献"而引发的任何直接或间接损失承担责任,不论因何种原因导致或者基于何种法律理论,即使其曾被建议有此种损失的可能性。
+
+6. 语言
+"本许可证"以中英文双语表述,中英文版本具有同等法律效力。如果中英文版本存在任何冲突不一致,以中文版为准。
+
+条款结束
+
+如何为您的软件应用木兰宽松许可证,第2版
+参见 http://license.coscl.org.cn/MulanPSL2

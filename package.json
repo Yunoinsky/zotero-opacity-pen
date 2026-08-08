@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "description": "Semi-transparent brush annotations for Zotero 9",
-  "license": "AGPL-3.0-or-later",
+  "license": "MulanPSL-2.0",
   "scripts": {
     "lint": "dprint fmt bootstrap.ts content/*.ts && dprint check bootstrap.ts content/*.ts",
     "prebuild": "npm run lint",
