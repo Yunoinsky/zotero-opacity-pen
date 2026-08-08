@@ -1,21 +1,11 @@
 // zotero-opacity-pen — semi-transparent brush plugin for Zotero 9
 //
-// Strategy (revised — "Option D"):
-//
-//   The plugin's job is purely to STORE the user's opacity choice in the
-//   annotation's `position.opacity` field. Rendering the saved opacity is
-//   handled by the zotero/reader upstream PR (adds `globalAlpha` in
-//   `_drawInk` / `_drawImage` when `position.opacity` is present). No
-//   monkey-patching of the iframe rendering pipeline is done here.
-//
-// Pieces:
-//   1. `createColorContextMenu` hook injects an opacity slider into the
-//      brush color picker (labeled "半透：" via injected CSS).
-//   2. `renderToolbar` hook installs a hook on the iframe's
-//      `AnnotationManager._onSave` which stamps `position.opacity` onto
-//      every ink annotation before it reaches the parent save pipeline.
-//   3. `setupPopupObserver` injects CSS that renames the second slider's
-//      label from "Size" to "半透：".
+// The plugin (1) injects an opacity slider into the brush color picker,
+// (2) stamps `position.opacity` onto ink annotations before they're saved
+// (via a hook on the iframe's AnnotationManager._onSave), and (3) patches
+// the reader's Renderer._drawInk/_drawImage to render that opacity via
+// ctx.globalAlpha. The upstream-fixable 2-line version of (3) is in
+// UPSTREAM-PR.md.
 
 import { log } from './debug'
 
@@ -36,6 +26,18 @@ function setOpacity(value: number): void {
   Zotero.Prefs.set(PREFS_KEY, int, true)
 }
 
+function setFallback(reader: any, opacity: number): void {
+  try {
+    const wrappedWindow = reader?._iframe?.contentWindow?.wrappedJSObject
+    if (wrappedWindow) {
+      wrappedWindow._opacityPenCurrentOpacity = opacity
+    }
+  }
+  catch (e) {
+    log.warn('failed to write fallback opacity', e)
+  }
+}
+
 function onColorContextMenu(event: any): void {
   const { reader, append } = event
   // Only show the slider for the brush (ink) tool.
@@ -53,30 +55,14 @@ function onColorContextMenu(event: any): void {
   if (toolType !== 'ink') return
   // Mirror the current opacity to the iframe window so the renderer can
   // use it as a fallback while drawing (before position.opacity is saved).
-  try {
-    const wrappedWindow = reader?._iframe?.contentWindow?.wrappedJSObject
-    if (wrappedWindow) {
-      wrappedWindow._opacityPenCurrentOpacity = getOpacity()
-    }
-  }
-  catch (e) {
-    log.warn('failed to write fallback opacity', e)
-  }
+  setFallback(reader, getOpacity())
   append({
     slider: true,
     size: getOpacity(),
     steps: OPACITY_STEPS,
     onCommand: (opacity: number) => {
       setOpacity(opacity)
-      try {
-        const wrappedWindow = reader?._iframe?.contentWindow?.wrappedJSObject
-        if (wrappedWindow) {
-          wrappedWindow._opacityPenCurrentOpacity = opacity
-        }
-      }
-      catch (e) {
-        log.warn('failed to update fallback opacity', e)
-      }
+      setFallback(reader, opacity)
     },
   })
 }
